@@ -1,0 +1,37 @@
+# Verlog_original — MiniHack PPO on CHTC
+# Usage (from Verlog_original/chtc):
+#   mkdir -p results/minihack/logs
+#   condor_submit verlog_minihack.sub results_dir=results/minihack log_dir=results/minihack/logs chtc_user=YOUR_USER
+
+universe = container
+container_image = docker://verlai/verl:vllm012.latest
+
+executable  = verlog_minihack.sh
+initial_dir = $(results_dir)
+arguments   = $(Process) $(Step)
+
+environment = "CHTC_USER=$(chtc_user)"
+
+log         = ../../$(log_dir)/$(Process).log
+output      = ../../$(log_dir)/$(Process).out
+error       = ../../$(log_dir)/$(Process).err
+
+stream_output           = true
+transfer_input_files    = ../../.env, ../../chtc/verlog_minihack.sh, /home/$(chtc_user)/data.tar.gz
+transfer_output_files   = results_$(Process).tar.gz
+should_transfer_files   = YES
+when_to_transfer_output = ON_EXIT
+
+request_cpus            = 8
+request_memory          = 100GB
+request_disk            = 100GB
+
+request_gpus            = 1
+Requirements            = (Target.CUDADriverVersion >= 12.1) && (Target.CUDACapability >= 8.0) && (Target.HasCHTCStaging == true)
+
++WantGPULab             = true
++WantFlocking           = false
++WantGlidein            = false
++GPUJobLength           = "short"
+
+queue 1

@@ -1,0 +1,1006 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+Extracting BALROG from staging...
+Defaulting to user installation because normal site-packages is not writeable
+Obtaining file:///var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: accelerate in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (1.12.0)
+Requirement already satisfied: codetiming in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (1.4.0)
+Requirement already satisfied: datasets in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (4.4.2)
+Requirement already satisfied: dill in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (0.4.0)
+Requirement already satisfied: hydra-core in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (1.3.2)
+Requirement already satisfied: numpy<2.0.0 in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (1.26.4)
+Requirement already satisfied: pandas in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (2.3.3)
+Requirement already satisfied: peft in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (0.18.0)
+Requirement already satisfied: pyarrow>=19.0.0 in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (22.0.0)
+Requirement already satisfied: pybind11 in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (3.0.1)
+Requirement already satisfied: pylatexenc in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (2.10)
+Requirement already satisfied: ray>=2.41.0 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (2.52.1)
+Requirement already satisfied: torchdata in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (0.11.0)
+Requirement already satisfied: tensordict!=0.9.0,<=0.10.0,>=0.8.0 in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (0.10.0)
+Requirement already satisfied: transformers in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (4.57.3)
+Requirement already satisfied: wandb in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (0.23.1)
+Requirement already satisfied: packaging>=20.0 in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (25.0)
+Requirement already satisfied: tensorboard in /usr/local/lib/python3.12/dist-packages (from verl==0.6.0) (2.20.0)
+Requirement already satisfied: torch in /usr/local/lib/python3.12/dist-packages (from tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (2.9.0+cu129)
+Requirement already satisfied: cloudpickle in /usr/local/lib/python3.12/dist-packages (from tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.1.2)
+Requirement already satisfied: importlib_metadata in /usr/local/lib/python3.12/dist-packages (from tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (8.7.1)
+Requirement already satisfied: orjson in /usr/local/lib/python3.12/dist-packages (from tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.11.5)
+Requirement already satisfied: pyvers<0.2.0,>=0.1.0 in /usr/local/lib/python3.12/dist-packages (from tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (0.1.0)
+Requirement already satisfied: click!=8.3.*,>=7.0 in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (8.2.1)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (3.20.0)
+Requirement already satisfied: jsonschema in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (4.25.1)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (1.1.2)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (6.33.2)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (6.0.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (2.32.5)
+Requirement already satisfied: aiohttp>=3.7 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (3.13.2)
+Requirement already satisfied: aiohttp_cors in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.8.1)
+Requirement already satisfied: colorful in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.5.8)
+Requirement already satisfied: py-spy>=0.4.0 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.4.1)
+Requirement already satisfied: grpcio>=1.42.0 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (1.76.0)
+Requirement already satisfied: opencensus in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.11.4)
+Requirement already satisfied: opentelemetry-sdk>=1.30.0 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (1.39.1)
+Requirement already satisfied: opentelemetry-exporter-prometheus in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.60b1)
+Requirement already satisfied: opentelemetry-proto in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (1.39.1)
+Requirement already satisfied: pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,<3 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (2.12.5)
+Requirement already satisfied: prometheus_client>=0.7.1 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (0.23.1)
+Requirement already satisfied: smart_open in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (7.5.0)
+Requirement already satisfied: virtualenv!=20.21.1,>=20.0.24 in /usr/local/lib/python3.12/dist-packages (from ray[default]>=2.41.0->verl==0.6.0) (20.35.4)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/dist-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,<3->ray[default]>=2.41.0->verl==0.6.0) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in /usr/local/lib/python3.12/dist-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,<3->ray[default]>=2.41.0->verl==0.6.0) (2.41.5)
+Requirement already satisfied: typing-extensions>=4.14.1 in /usr/local/lib/python3.12/dist-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,<3->ray[default]>=2.41.0->verl==0.6.0) (4.15.0)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.12/dist-packages (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,!=2.4.*,<3->ray[default]>=2.41.0->verl==0.6.0) (0.4.2)
+Requirement already satisfied: aiohappyeyeballs>=2.5.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (2.6.1)
+Requirement already satisfied: aiosignal>=1.4.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (1.4.0)
+Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (25.4.0)
+Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (1.8.0)
+Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (6.7.0)
+Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (0.4.1)
+Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (1.22.0)
+Requirement already satisfied: idna>=2.0 in /usr/local/lib/python3.12/dist-packages (from yarl<2.0,>=1.17.0->aiohttp>=3.7->ray[default]>=2.41.0->verl==0.6.0) (3.11)
+Requirement already satisfied: opentelemetry-api==1.39.1 in /usr/local/lib/python3.12/dist-packages (from opentelemetry-sdk>=1.30.0->ray[default]>=2.41.0->verl==0.6.0) (1.39.1)
+Requirement already satisfied: opentelemetry-semantic-conventions==0.60b1 in /usr/local/lib/python3.12/dist-packages (from opentelemetry-sdk>=1.30.0->ray[default]>=2.41.0->verl==0.6.0) (0.60b1)
+Requirement already satisfied: zipp>=3.20 in /usr/local/lib/python3.12/dist-packages (from importlib_metadata->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.23.0)
+Requirement already satisfied: distlib<1,>=0.3.7 in /usr/local/lib/python3.12/dist-packages (from virtualenv!=20.21.1,>=20.0.24->ray[default]>=2.41.0->verl==0.6.0) (0.4.0)
+Requirement already satisfied: platformdirs<5,>=3.9.1 in /usr/local/lib/python3.12/dist-packages (from virtualenv!=20.21.1,>=20.0.24->ray[default]>=2.41.0->verl==0.6.0) (4.5.1)
+Requirement already satisfied: psutil in /usr/local/lib/python3.12/dist-packages (from accelerate->verl==0.6.0) (7.1.3)
+Requirement already satisfied: huggingface_hub>=0.21.0 in /usr/local/lib/python3.12/dist-packages (from accelerate->verl==0.6.0) (0.36.0)
+Requirement already satisfied: safetensors>=0.4.3 in /usr/local/lib/python3.12/dist-packages (from accelerate->verl==0.6.0) (0.7.0)
+Requirement already satisfied: fsspec>=2023.5.0 in /usr/local/lib/python3.12/dist-packages (from huggingface_hub>=0.21.0->accelerate->verl==0.6.0) (2025.10.0)
+Requirement already satisfied: tqdm>=4.42.1 in /usr/local/lib/python3.12/dist-packages (from huggingface_hub>=0.21.0->accelerate->verl==0.6.0) (4.67.1)
+Requirement already satisfied: hf-xet<2.0.0,>=1.1.3 in /usr/local/lib/python3.12/dist-packages (from huggingface_hub>=0.21.0->accelerate->verl==0.6.0) (1.2.0)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (80.9.0)
+Requirement already satisfied: sympy>=1.13.3 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (1.14.0)
+Requirement already satisfied: networkx>=2.5.1 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.6.1)
+Requirement already satisfied: jinja2 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.1.6)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.9.86 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.86)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.79)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.79)
+Requirement already satisfied: nvidia-cudnn-cu12==9.10.2.21 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (9.10.2.21)
+Requirement already satisfied: nvidia-cublas-cu12==12.9.1.4 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.1.4)
+Requirement already satisfied: nvidia-cufft-cu12==11.4.1.4 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (11.4.1.4)
+Requirement already satisfied: nvidia-curand-cu12==10.3.10.19 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (10.3.10.19)
+Requirement already satisfied: nvidia-cusolver-cu12==11.7.5.82 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (11.7.5.82)
+Requirement already satisfied: nvidia-cusparse-cu12==12.5.10.65 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.5.10.65)
+Requirement already satisfied: nvidia-cusparselt-cu12==0.7.1 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (0.7.1)
+Requirement already satisfied: nvidia-nccl-cu12==2.27.5 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (2.27.5)
+Requirement already satisfied: nvidia-nvshmem-cu12==3.3.20 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.3.20)
+Requirement already satisfied: nvidia-nvtx-cu12==12.9.79 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.79)
+Requirement already satisfied: nvidia-nvjitlink-cu12==12.9.86 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (12.9.86)
+Requirement already satisfied: nvidia-cufile-cu12==1.14.1.1 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (1.14.1.1)
+Requirement already satisfied: triton==3.5.0 in /usr/local/lib/python3.12/dist-packages (from torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (3.5.0)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /usr/local/lib/python3.12/dist-packages (from sympy>=1.13.3->torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (1.3.0)
+Requirement already satisfied: httpx<1.0.0 in /usr/local/lib/python3.12/dist-packages (from datasets->verl==0.6.0) (0.28.1)
+Requirement already satisfied: xxhash in /usr/local/lib/python3.12/dist-packages (from datasets->verl==0.6.0) (3.6.0)
+Requirement already satisfied: multiprocess<0.70.19 in /usr/local/lib/python3.12/dist-packages (from datasets->verl==0.6.0) (0.70.18)
+Requirement already satisfied: anyio in /usr/local/lib/python3.12/dist-packages (from httpx<1.0.0->datasets->verl==0.6.0) (4.12.0)
+Requirement already satisfied: certifi in /usr/local/lib/python3.12/dist-packages (from httpx<1.0.0->datasets->verl==0.6.0) (2025.11.12)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.12/dist-packages (from httpx<1.0.0->datasets->verl==0.6.0) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/dist-packages (from httpcore==1.*->httpx<1.0.0->datasets->verl==0.6.0) (0.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests->ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (2.6.2)
+Requirement already satisfied: omegaconf<2.4,>=2.2 in /usr/local/lib/python3.12/dist-packages (from hydra-core->verl==0.6.0) (2.3.0)
+Requirement already satisfied: antlr4-python3-runtime==4.9.* in /usr/local/lib/python3.12/dist-packages (from hydra-core->verl==0.6.0) (4.9.3)
+Requirement already satisfied: MarkupSafe>=2.0 in /usr/local/lib/python3.12/dist-packages (from jinja2->torch->tensordict!=0.9.0,<=0.10.0,>=0.8.0->verl==0.6.0) (2.1.5)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (0.37.0)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray>=2.41.0->ray[default]>=2.41.0->verl==0.6.0) (0.30.0)
+Requirement already satisfied: opencensus-context>=0.1.3 in /usr/local/lib/python3.12/dist-packages (from opencensus->ray[default]>=2.41.0->verl==0.6.0) (0.1.3)
+Requirement already satisfied: six~=1.16 in /usr/lib/python3/dist-packages (from opencensus->ray[default]>=2.41.0->verl==0.6.0) (1.16.0)
+Requirement already satisfied: google-api-core<3.0.0,>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from opencensus->ray[default]>=2.41.0->verl==0.6.0) (2.28.1)
+Requirement already satisfied: googleapis-common-protos<2.0.0,>=1.56.2 in /usr/local/lib/python3.12/dist-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (1.72.0)
+Requirement already satisfied: proto-plus<2.0.0,>=1.22.3 in /usr/local/lib/python3.12/dist-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (1.27.0)
+Requirement already satisfied: google-auth<3.0.0,>=2.14.1 in /usr/local/lib/python3.12/dist-packages (from google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (2.45.0)
+Requirement already satisfied: cachetools<7.0,>=2.0.0 in /usr/local/lib/python3.12/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (6.2.4)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/local/lib/python3.12/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (0.4.2)
+Requirement already satisfied: rsa<5,>=3.1.4 in /usr/local/lib/python3.12/dist-packages (from google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (4.9.1)
+Requirement already satisfied: pyasn1>=0.1.3 in /usr/local/lib/python3.12/dist-packages (from rsa<5,>=3.1.4->google-auth<3.0.0,>=2.14.1->google-api-core<3.0.0,>=1.0.0->opencensus->ray[default]>=2.41.0->verl==0.6.0) (0.6.1)
+Requirement already satisfied: python-dateutil>=2.8.2 in /usr/local/lib/python3.12/dist-packages (from pandas->verl==0.6.0) (2.9.0.post0)
+Requirement already satisfied: pytz>=2020.1 in /usr/local/lib/python3.12/dist-packages (from pandas->verl==0.6.0) (2025.2)
+Requirement already satisfied: tzdata>=2022.7 in /usr/local/lib/python3.12/dist-packages (from pandas->verl==0.6.0) (2025.3)
+Requirement already satisfied: wrapt in /usr/local/lib/python3.12/dist-packages (from smart_open->ray[default]>=2.41.0->verl==0.6.0) (2.0.1)
+Requirement already satisfied: absl-py>=0.4 in /usr/local/lib/python3.12/dist-packages (from tensorboard->verl==0.6.0) (2.3.1)
+Requirement already satisfied: markdown>=2.6.8 in /usr/local/lib/python3.12/dist-packages (from tensorboard->verl==0.6.0) (3.10)
+Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from tensorboard->verl==0.6.0) (12.0.0)
+Requirement already satisfied: tensorboard-data-server<0.8.0,>=0.7.0 in /usr/local/lib/python3.12/dist-packages (from tensorboard->verl==0.6.0) (0.7.2)
+Requirement already satisfied: werkzeug>=1.0.1 in /usr/local/lib/python3.12/dist-packages (from tensorboard->verl==0.6.0) (3.1.4)
+Requirement already satisfied: regex!=2019.12.17 in /usr/local/lib/python3.12/dist-packages (from transformers->verl==0.6.0) (2025.11.3)
+Requirement already satisfied: tokenizers<=0.23.0,>=0.22.0 in /usr/local/lib/python3.12/dist-packages (from transformers->verl==0.6.0) (0.22.1)
+Requirement already satisfied: gitpython!=3.1.29,>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from wandb->verl==0.6.0) (3.1.45)
+Requirement already satisfied: sentry-sdk>=2.0.0 in /usr/local/lib/python3.12/dist-packages (from wandb->verl==0.6.0) (2.48.0)
+Requirement already satisfied: gitdb<5,>=4.0.1 in /usr/local/lib/python3.12/dist-packages (from gitpython!=3.1.29,>=1.0.0->wandb->verl==0.6.0) (4.0.12)
+Requirement already satisfied: smmap<6,>=3.0.1 in /usr/local/lib/python3.12/dist-packages (from gitdb<5,>=4.0.1->gitpython!=3.1.29,>=1.0.0->wandb->verl==0.6.0) (5.0.2)
+Building wheels for collected packages: verl
+  Building editable for verl (pyproject.toml): started
+  Building editable for verl (pyproject.toml): finished with status 'done'
+  Created wheel for verl: filename=verl-0.6.0-0.editable-py3-none-any.whl size=6487 sha256=7ac13ba0257c31fb1f3e32da20dcd8ed74e0a6e9132b40ff4fa993f051276a88
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/pip-ephem-wheel-cache-i0zs85_4/wheels/ed/1f/a4/0a22342a3d1a8d8efeeef32c87696c730dbbc8394ab33bfd44
+Successfully built verl
+Installing collected packages: verl
+Successfully installed verl-0.6.0
+Defaulting to user installation because normal site-packages is not writeable
+Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (25.0)
+Requirement already satisfied: ray in /usr/local/lib/python3.12/dist-packages (2.52.1)
+Collecting minihack
+  Downloading minihack-1.0.2.tar.gz (249 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting nle
+  Downloading nle-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Requirement already satisfied: click!=8.3.*,>=7.0 in /usr/local/lib/python3.12/dist-packages (from ray) (8.2.1)
+Requirement already satisfied: filelock in /usr/local/lib/python3.12/dist-packages (from ray) (3.20.0)
+Requirement already satisfied: jsonschema in /usr/local/lib/python3.12/dist-packages (from ray) (4.25.1)
+Requirement already satisfied: msgpack<2.0.0,>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from ray) (1.1.2)
+Requirement already satisfied: protobuf>=3.20.3 in /usr/local/lib/python3.12/dist-packages (from ray) (6.33.2)
+Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (from ray) (6.0.3)
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from ray) (2.32.5)
+Requirement already satisfied: numpy>=1.16 in /usr/local/lib/python3.12/dist-packages (from minihack) (1.26.4)
+Collecting gymnasium (from minihack)
+  Downloading gymnasium-1.2.3-py3-none-any.whl.metadata (10 kB)
+Requirement already satisfied: setuptools in /usr/local/lib/python3.12/dist-packages (from minihack) (80.9.0)
+Requirement already satisfied: pybind11>=2.2 in /usr/local/lib/python3.12/dist-packages (from nle) (3.0.1)
+  Downloading gymnasium-1.0.0-py3-none-any.whl.metadata (9.5 kB)
+Requirement already satisfied: cloudpickle>=1.2.0 in /usr/local/lib/python3.12/dist-packages (from gymnasium->minihack) (3.1.2)
+Requirement already satisfied: typing-extensions>=4.3.0 in /usr/local/lib/python3.12/dist-packages (from gymnasium->minihack) (4.15.0)
+Collecting farama-notifications>=0.0.1 (from gymnasium->minihack)
+  Downloading Farama_Notifications-0.0.4-py3-none-any.whl.metadata (558 bytes)
+Requirement already satisfied: attrs>=22.2.0 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray) (25.4.0)
+Requirement already satisfied: jsonschema-specifications>=2023.03.6 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray) (2025.9.1)
+Requirement already satisfied: referencing>=0.28.4 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray) (0.37.0)
+Requirement already satisfied: rpds-py>=0.7.1 in /usr/local/lib/python3.12/dist-packages (from jsonschema->ray) (0.30.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->ray) (3.4.4)
+Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests->ray) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests->ray) (2.6.2)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests->ray) (2025.11.12)
+Downloading nle-1.2.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 26.3 MB/s  0:00:00
+Downloading gymnasium-1.0.0-py3-none-any.whl (958 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 958.1/958.1 kB 42.2 MB/s  0:00:00
+Downloading Farama_Notifications-0.0.4-py3-none-any.whl (2.5 kB)
+Building wheels for collected packages: minihack
+  Building wheel for minihack (pyproject.toml): started
+  Building wheel for minihack (pyproject.toml): finished with status 'done'
+  Created wheel for minihack: filename=minihack-1.0.2-py3-none-any.whl size=289512 sha256=a11f05eb502e37d08382ba0d85915fa0fd22d4c8646af8b717b6fd993f97aac0
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/xdg_cache/pip/wheels/98/64/26/543bf23e3ffc286dcf99661e34a9a4690616ca9aa5bb5e3a7d
+Successfully built minihack
+Installing collected packages: farama-notifications, gymnasium, nle, minihack
+
+Successfully installed farama-notifications-0.0.4 gymnasium-1.0.0 minihack-1.0.2 nle-1.2.0
+Installing BALROG package...
+Defaulting to user installation because normal site-packages is not writeable
+Obtaining file:///var/lib/condor/execute/slot1/dir_1570755/scratch/BALROG
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: openai in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (2.14.0)
+Requirement already satisfied: anthropic in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (0.71.0)
+Collecting google-genai (from balrog==0.1.0)
+  Downloading google_genai-1.70.0-py3-none-any.whl.metadata (52 kB)
+Requirement already satisfied: hydra-core in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (1.3.2)
+Requirement already satisfied: opencv-python-headless in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (4.12.0.88)
+Requirement already satisfied: wandb in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (0.23.1)
+Collecting pytest (from balrog==0.1.0)
+  Downloading pytest-9.0.2-py3-none-any.whl.metadata (7.6 kB)
+Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (1.16.3)
+Collecting crafter (from balrog==0.1.0)
+  Downloading crafter-1.8.3.tar.gz (107 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting gym>=0.23 (from balrog==0.1.0)
+  Downloading gym-0.26.2.tar.gz (721 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 721.7/721.7 kB 15.7 MB/s  0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: requests in /usr/local/lib/python3.12/dist-packages (from balrog==0.1.0) (2.32.5)
+Collecting minigrid@ git+https://github.com/BartekCupial/Minigrid.git (from balrog==0.1.0)
+  Cloning https://github.com/BartekCupial/Minigrid.git to /var/lib/condor/execute/slot1/dir_1570755/scratch/pip-install-jtbxuyzx/minigrid_004adb75ac034f5480fe48e8aeada1d3
+  Resolved https://github.com/BartekCupial/Minigrid.git to commit cf73dd148e51276bd675a37e3bfb0bf2b42329b2
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Requirement already satisfied: numpy>=1.18.0 in /usr/local/lib/python3.12/dist-packages (from minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0) (1.26.4)
+Requirement already satisfied: gymnasium>=0.28.1 in /var/lib/condor/execute/slot1/dir_1570755/scratch/.local/lib/python3.12/site-packages (from minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0) (1.0.0)
+Collecting pygame>=2.4.0 (from minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0)
+  Downloading pygame-2.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+Requirement already satisfied: cloudpickle>=1.2.0 in /usr/local/lib/python3.12/dist-packages (from gym>=0.23->balrog==0.1.0) (3.1.2)
+Collecting gym_notices>=0.0.4 (from gym>=0.23->balrog==0.1.0)
+  Downloading gym_notices-0.1.0-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: typing-extensions>=4.3.0 in /usr/local/lib/python3.12/dist-packages (from gymnasium>=0.28.1->minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0) (4.15.0)
+Requirement already satisfied: farama-notifications>=0.0.1 in /var/lib/condor/execute/slot1/dir_1570755/scratch/.local/lib/python3.12/site-packages (from gymnasium>=0.28.1->minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0) (0.0.4)
+Requirement already satisfied: anyio<5,>=3.5.0 in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (4.12.0)
+Requirement already satisfied: distro<2,>=1.7.0 in /usr/lib/python3/dist-packages (from anthropic->balrog==0.1.0) (1.7.0)
+Requirement already satisfied: docstring-parser<1,>=0.15 in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (0.17.0)
+Requirement already satisfied: httpx<1,>=0.25.0 in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (0.28.1)
+Requirement already satisfied: jiter<1,>=0.4.0 in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (0.12.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (2.12.5)
+Requirement already satisfied: sniffio in /usr/local/lib/python3.12/dist-packages (from anthropic->balrog==0.1.0) (1.3.1)
+Requirement already satisfied: idna>=2.8 in /usr/local/lib/python3.12/dist-packages (from anyio<5,>=3.5.0->anthropic->balrog==0.1.0) (3.11)
+Requirement already satisfied: certifi in /usr/local/lib/python3.12/dist-packages (from httpx<1,>=0.25.0->anthropic->balrog==0.1.0) (2025.11.12)
+Requirement already satisfied: httpcore==1.* in /usr/local/lib/python3.12/dist-packages (from httpx<1,>=0.25.0->anthropic->balrog==0.1.0) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /usr/local/lib/python3.12/dist-packages (from httpcore==1.*->httpx<1,>=0.25.0->anthropic->balrog==0.1.0) (0.16.0)
+Requirement already satisfied: annotated-types>=0.6.0 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=1.9.0->anthropic->balrog==0.1.0) (0.7.0)
+Requirement already satisfied: pydantic-core==2.41.5 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=1.9.0->anthropic->balrog==0.1.0) (2.41.5)
+Requirement already satisfied: typing-inspection>=0.4.2 in /usr/local/lib/python3.12/dist-packages (from pydantic<3,>=1.9.0->anthropic->balrog==0.1.0) (0.4.2)
+Collecting imageio (from crafter->balrog==0.1.0)
+  Downloading imageio-2.37.3-py3-none-any.whl.metadata (9.7 kB)
+Requirement already satisfied: pillow in /usr/local/lib/python3.12/dist-packages (from crafter->balrog==0.1.0) (12.0.0)
+Collecting opensimplex (from crafter->balrog==0.1.0)
+  Downloading opensimplex-0.4.5.1-py3-none-any.whl.metadata (10 kB)
+Collecting ruamel.yaml (from crafter->balrog==0.1.0)
+  Downloading ruamel_yaml-0.19.1-py3-none-any.whl.metadata (16 kB)
+Collecting google-auth<3.0.0,>=2.48.1 (from google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0)
+  Downloading google_auth-2.49.1-py3-none-any.whl.metadata (6.2 kB)
+Collecting tenacity<9.2.0,>=8.2.3 (from google-genai->balrog==0.1.0)
+  Downloading tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+Requirement already satisfied: websockets<17.0,>=13.0.0 in /usr/local/lib/python3.12/dist-packages (from google-genai->balrog==0.1.0) (15.0.1)
+Requirement already satisfied: pyasn1-modules>=0.2.1 in /usr/local/lib/python3.12/dist-packages (from google-auth<3.0.0,>=2.48.1->google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0) (0.4.2)
+Collecting cryptography>=38.0.3 (from google-auth<3.0.0,>=2.48.1->google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0)
+  Downloading cryptography-46.0.6-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (5.7 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests->balrog==0.1.0) (3.4.4)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests->balrog==0.1.0) (2.6.2)
+Collecting cffi>=2.0.0 (from cryptography>=38.0.3->google-auth<3.0.0,>=2.48.1->google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0)
+  Downloading cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.6 kB)
+Collecting pycparser (from cffi>=2.0.0->cryptography>=38.0.3->google-auth<3.0.0,>=2.48.1->google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0)
+  Downloading pycparser-3.0-py3-none-any.whl.metadata (8.2 kB)
+Requirement already satisfied: pyasn1<0.7.0,>=0.6.1 in /usr/local/lib/python3.12/dist-packages (from pyasn1-modules>=0.2.1->google-auth<3.0.0,>=2.48.1->google-auth[requests]<3.0.0,>=2.48.1->google-genai->balrog==0.1.0) (0.6.1)
+Requirement already satisfied: omegaconf<2.4,>=2.2 in /usr/local/lib/python3.12/dist-packages (from hydra-core->balrog==0.1.0) (2.3.0)
+Requirement already satisfied: antlr4-python3-runtime==4.9.* in /usr/local/lib/python3.12/dist-packages (from hydra-core->balrog==0.1.0) (4.9.3)
+Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (from hydra-core->balrog==0.1.0) (25.0)
+Requirement already satisfied: PyYAML>=5.1.0 in /usr/local/lib/python3.12/dist-packages (from omegaconf<2.4,>=2.2->hydra-core->balrog==0.1.0) (6.0.3)
+Requirement already satisfied: tqdm>4 in /usr/local/lib/python3.12/dist-packages (from openai->balrog==0.1.0) (4.67.1)
+Collecting numpy>=1.18.0 (from minigrid@ git+https://github.com/BartekCupial/Minigrid.git->balrog==0.1.0)
+  Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+Collecting iniconfig>=1.0.1 (from pytest->balrog==0.1.0)
+  Downloading iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting pluggy<2,>=1.5 (from pytest->balrog==0.1.0)
+  Downloading pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: pygments>=2.7.2 in /usr/local/lib/python3.12/dist-packages (from pytest->balrog==0.1.0) (2.19.2)
+Requirement already satisfied: click>=8.0.1 in /usr/local/lib/python3.12/dist-packages (from wandb->balrog==0.1.0) (8.2.1)
+Requirement already satisfied: gitpython!=3.1.29,>=1.0.0 in /usr/local/lib/python3.12/dist-packages (from wandb->balrog==0.1.0) (3.1.45)
+Requirement already satisfied: platformdirs in /usr/local/lib/python3.12/dist-packages (from wandb->balrog==0.1.0) (4.5.1)
+Requirement already satisfied: protobuf!=4.21.0,!=5.28.0,<7,>=3.19.0 in /usr/local/lib/python3.12/dist-packages (from wandb->balrog==0.1.0) (6.33.2)
+Requirement already satisfied: sentry-sdk>=2.0.0 in /usr/local/lib/python3.12/dist-packages (from wandb->balrog==0.1.0) (2.48.0)
+Requirement already satisfied: gitdb<5,>=4.0.1 in /usr/local/lib/python3.12/dist-packages (from gitpython!=3.1.29,>=1.0.0->wandb->balrog==0.1.0) (4.0.12)
+Requirement already satisfied: smmap<6,>=3.0.1 in /usr/local/lib/python3.12/dist-packages (from gitdb<5,>=4.0.1->gitpython!=3.1.29,>=1.0.0->wandb->balrog==0.1.0) (5.0.2)
+Downloading gym_notices-0.1.0-py3-none-any.whl (3.3 kB)
+Downloading pygame-2.6.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 61.6 MB/s  0:00:00
+Downloading google_genai-1.70.0-py3-none-any.whl (760 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 760.6/760.6 kB 127.7 MB/s  0:00:00
+Downloading google_auth-2.49.1-py3-none-any.whl (240 kB)
+Downloading tenacity-9.1.4-py3-none-any.whl (28 kB)
+Downloading cryptography-46.0.6-cp311-abi3-manylinux_2_34_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 146.8 MB/s  0:00:00
+Downloading cffi-2.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (219 kB)
+Downloading imageio-2.37.3-py3-none-any.whl (317 kB)
+Downloading numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.5/16.5 MB 130.6 MB/s  0:00:00
+Downloading opensimplex-0.4.5.1-py3-none-any.whl (267 kB)
+Downloading pycparser-3.0-py3-none-any.whl (48 kB)
+Downloading pytest-9.0.2-py3-none-any.whl (374 kB)
+Downloading pluggy-1.6.0-py3-none-any.whl (20 kB)
+Downloading iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+Downloading ruamel_yaml-0.19.1-py3-none-any.whl (118 kB)
+Building wheels for collected packages: balrog, minigrid, gym, crafter
+  Building editable for balrog (pyproject.toml): started
+  Building editable for balrog (pyproject.toml): finished with status 'done'
+  Created wheel for balrog: filename=balrog-0.1.0-0.editable-py3-none-any.whl size=4471 sha256=7b27981bc7b0160e6012d6715ebeb57290b57f3f138d836308075b2e02e7d1a0
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/pip-ephem-wheel-cache-7f7oah5o/wheels/ff/fc/ab/2a22d3a591145acbe3fdd545c4b09ddc31bb79a76018ec0035
+  Building wheel for minigrid (pyproject.toml): started
+  Building wheel for minigrid (pyproject.toml): finished with status 'done'
+  Created wheel for minigrid: filename=minigrid-2.3.1-py3-none-any.whl size=142165 sha256=32201a09441fe09b07acd6baa61a5e56814ae456f946e09fa37bfb18edd2e8b9
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/pip-ephem-wheel-cache-7f7oah5o/wheels/ea/00/16/87d26a85613b1a506097b553ed3629ff2be8a6375aabe795ae
+  Building wheel for gym (pyproject.toml): started
+  Building wheel for gym (pyproject.toml): finished with status 'done'
+  Created wheel for gym: filename=gym-0.26.2-py3-none-any.whl size=827729 sha256=37c21b567ed76632bbd6e2847799e6d2a42bed90de65c140cac260acfec2822e
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/xdg_cache/pip/wheels/95/51/6c/9bb05ebbe7c5cb8171dfaa3611f32622ca4658d53f31c79077
+  Building wheel for crafter (pyproject.toml): started
+  Building wheel for crafter (pyproject.toml): finished with status 'done'
+  Created wheel for crafter: filename=crafter-1.8.3-py3-none-any.whl size=144076 sha256=6452a3fd8e1696d5136f34bb736bccf3ec23835f9be4a8fe846fd3a9e75d1213
+  Stored in directory: /var/lib/condor/execute/slot1/dir_1570755/scratch/xdg_cache/pip/wheels/2a/03/67/55cb8a55d98466fa8d880cfa81197ba78ed5a4acc0cf1f6543
+Successfully built balrog minigrid gym crafter
+Installing collected packages: gym_notices, tenacity, ruamel.yaml, pygame, pycparser, pluggy, numpy, iniconfig, pytest, opensimplex, imageio, gym, cffi, minigrid, cryptography, crafter, google-auth, google-genai, balrog
+
+Successfully installed balrog-0.1.0 cffi-2.0.0 crafter-1.8.3 cryptography-46.0.6 google-auth-2.49.1 google-genai-1.70.0 gym-0.26.2 gym_notices-0.1.0 imageio-2.37.3 iniconfig-2.3.0 minigrid-2.3.1 numpy-2.2.6 opensimplex-0.4.5.1 pluggy-1.6.0 pycparser-3.0 pygame-2.6.1 pytest-9.0.2 ruamel.yaml-0.19.1 tenacity-9.1.4
+Patching Target 1: /var/lib/condor/execute/slot1/dir_1570755/scratch/patched_packages/vllm/model_executor/layers/vocab_parallel_embedding.py
+SUCCESS: Patched vocab_parallel_embedding.py
+Patching Target 2: /var/lib/condor/execute/slot1/dir_1570755/scratch/patched_packages/vllm/model_executor/parameter.py
+SUCCESS: Patched parameter.py (Generalized Safe-Copy Logic)
+/usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+  warnings.warn(
+/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/utils/dataset/rl_dataset.py:46: SyntaxWarning: invalid escape sequence '\*'
+  (batch_size, \*dims) and non-tensor entries are converted to
+WARNING:2026-04-05 23:26:38,701:fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+ray init kwargs: {'num_cpus': None, 'runtime_env': {'env_vars': {'TOKENIZERS_PARALLELISM': 'true', 'NCCL_DEBUG': 'WARN', 'VLLM_LOGGING_LEVEL': 'WARN', 'VLLM_ALLOW_RUNTIME_LORA_UPDATING': 'true', 'CUDA_DEVICE_MAX_CONNECTIONS': '1', 'NCCL_CUMEM_ENABLE': '0'}, 'working_dir': None}}
+2026-04-05 23:27:01,737	INFO worker.py:2014 -- Started a local Ray instance. View the dashboard at [1m[32mhttp://127.0.0.1:8265 [39m[22m
+/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py:2062: FutureWarning: Tip: In future versions of Ray, Ray will no longer override accelerator visible devices env var if num_gpus=0 or num_gpus=None (default). To enable this behavior and turn off this error message, set RAY_ACCEL_ENV_VAR_OVERRIDE_ON_ZERO=0
+  warnings.warn(
+[36m(pid=6502)[0m /usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=6502)[0m   warnings.warn(
+[36m(pid=6502)[0m W0405 23:27:09.488000 6502 torch/utils/cpp_extension.py:117] No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+[36m(pid=6502)[0m WARNING:2026-04-05 23:27:09,523:fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+[36m(TaskRunner pid=6502)[0m TaskRunner hostname: gpu4002.chtc.wisc.edu, PID: 6502
+[36m(TaskRunner pid=6502)[0m {'actor_rollout_ref': {'actor': {'_target_': 'verl.workers.config.FSDPActorConfig',
+[36m(TaskRunner pid=6502)[0m                                  'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig',
+[36m(TaskRunner pid=6502)[0m                                                 'async_save': False,
+[36m(TaskRunner pid=6502)[0m                                                 'load_contents': ['model',
+[36m(TaskRunner pid=6502)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=6502)[0m                                                                   'extra'],
+[36m(TaskRunner pid=6502)[0m                                                 'save_contents': ['model',
+[36m(TaskRunner pid=6502)[0m                                                                   'optimizer',
+[36m(TaskRunner pid=6502)[0m                                                                   'extra']},
+[36m(TaskRunner pid=6502)[0m                                  'clip_ratio': 0.2,
+[36m(TaskRunner pid=6502)[0m                                  'clip_ratio_c': 3.0,
+[36m(TaskRunner pid=6502)[0m                                  'clip_ratio_high': 0.2,
+[36m(TaskRunner pid=6502)[0m                                  'clip_ratio_low': 0.2,
+[36m(TaskRunner pid=6502)[0m                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=6502)[0m                                  'entropy_coeff': 0.001,
+[36m(TaskRunner pid=6502)[0m                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=6502)[0m                                  'freeze_vision_tower': False,
+[36m(TaskRunner pid=6502)[0m                                  'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=6502)[0m                                                  'entropy_checkpointing': False,
+[36m(TaskRunner pid=6502)[0m                                                  'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=6502)[0m                                                  'forward_only': False,
+[36m(TaskRunner pid=6502)[0m                                                  'forward_prefetch': False,
+[36m(TaskRunner pid=6502)[0m                                                  'fsdp_size': -1,
+[36m(TaskRunner pid=6502)[0m                                                  'model_dtype': 'fp32',
+[36m(TaskRunner pid=6502)[0m                                                  'offload_policy': False,
+[36m(TaskRunner pid=6502)[0m                                                  'optimizer_offload': True,
+[36m(TaskRunner pid=6502)[0m                                                  'param_offload': True,
+[36m(TaskRunner pid=6502)[0m                                                  'reshard_after_forward': True,
+[36m(TaskRunner pid=6502)[0m                                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                                  'use_orig_params': False,
+[36m(TaskRunner pid=6502)[0m                                                  'use_torch_compile': True,
+[36m(TaskRunner pid=6502)[0m                                                  'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=6502)[0m                                  'grad_clip': 1.0,
+[36m(TaskRunner pid=6502)[0m                                  'kl_loss_coef': 0.001,
+[36m(TaskRunner pid=6502)[0m                                  'kl_loss_type': 'low_var_kl',
+[36m(TaskRunner pid=6502)[0m                                  'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=6502)[0m                                  'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunner pid=6502)[0m                                            'betas': [0.9, 0.999],
+[36m(TaskRunner pid=6502)[0m                                            'clip_grad': 1.0,
+[36m(TaskRunner pid=6502)[0m                                            'lr': 1e-06,
+[36m(TaskRunner pid=6502)[0m                                            'lr_scheduler_type': 'constant',
+[36m(TaskRunner pid=6502)[0m                                            'lr_warmup_steps': -1,
+[36m(TaskRunner pid=6502)[0m                                            'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=6502)[0m                                            'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=6502)[0m                                            'num_cycles': 0.5,
+[36m(TaskRunner pid=6502)[0m                                            'total_training_steps': -1,
+[36m(TaskRunner pid=6502)[0m                                            'warmup_style': None,
+[36m(TaskRunner pid=6502)[0m                                            'weight_decay': 0.01},
+[36m(TaskRunner pid=6502)[0m                                  'policy_loss': {'_target_': 'verl.workers.config.PolicyLossConfig',
+[36m(TaskRunner pid=6502)[0m                                                  'clip_cov_lb': 1.0,
+[36m(TaskRunner pid=6502)[0m                                                  'clip_cov_ratio': 0.0002,
+[36m(TaskRunner pid=6502)[0m                                                  'clip_cov_ub': 5.0,
+[36m(TaskRunner pid=6502)[0m                                                  'kl_cov_ratio': 0.0002,
+[36m(TaskRunner pid=6502)[0m                                                  'loss_mode': 'vanilla',
+[36m(TaskRunner pid=6502)[0m                                                  'ppo_kl_coef': 0.1},
+[36m(TaskRunner pid=6502)[0m                                  'ppo_epochs': 2,
+[36m(TaskRunner pid=6502)[0m                                  'ppo_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m                                  'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m                                  'ppo_micro_batch_size_per_gpu': 4,
+[36m(TaskRunner pid=6502)[0m                                  'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=6502)[0m                                  'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                                               'all_ranks': False,
+[36m(TaskRunner pid=6502)[0m                                               'enable': False,
+[36m(TaskRunner pid=6502)[0m                                               'ranks': [],
+[36m(TaskRunner pid=6502)[0m                                               'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                                               'tool': None,
+[36m(TaskRunner pid=6502)[0m                                               'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                       'analysis': True,
+[36m(TaskRunner pid=6502)[0m                                                                       'contents': [],
+[36m(TaskRunner pid=6502)[0m                                                                       'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                                       'level': 'level1'},
+[36m(TaskRunner pid=6502)[0m                                                               'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                        'discrete': False},
+[36m(TaskRunner pid=6502)[0m                                                               'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                         'step_end': None,
+[36m(TaskRunner pid=6502)[0m                                                                         'step_start': 0},
+[36m(TaskRunner pid=6502)[0m                                                               'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                                'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                                                'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=6502)[0m                                  'shuffle': False,
+[36m(TaskRunner pid=6502)[0m                                  'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                                  'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                  'use_dynamic_bsz': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_kl_loss': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=6502)[0m                                  'use_torch_compile': True},
+[36m(TaskRunner pid=6502)[0m                        'hybrid_engine': True,
+[36m(TaskRunner pid=6502)[0m                        'model': {'_target_': 'verl.workers.config.HFModelConfig',
+[36m(TaskRunner pid=6502)[0m                                  'custom_chat_template': None,
+[36m(TaskRunner pid=6502)[0m                                  'enable_activation_offload': False,
+[36m(TaskRunner pid=6502)[0m                                  'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=6502)[0m                                  'exclude_modules': None,
+[36m(TaskRunner pid=6502)[0m                                  'external_lib': None,
+[36m(TaskRunner pid=6502)[0m                                  'fused_kernel_options': {'impl_backend': 'torch'},
+[36m(TaskRunner pid=6502)[0m                                  'hf_config_path': None,
+[36m(TaskRunner pid=6502)[0m                                  'lora_alpha': 16,
+[36m(TaskRunner pid=6502)[0m                                  'lora_rank': 0,
+[36m(TaskRunner pid=6502)[0m                                  'override_config': {},
+[36m(TaskRunner pid=6502)[0m                                  'path': 'Qwen/Qwen2.5-0.5B-Instruct',
+[36m(TaskRunner pid=6502)[0m                                  'target_modules': 'all-linear',
+[36m(TaskRunner pid=6502)[0m                                  'tokenizer_path': None,
+[36m(TaskRunner pid=6502)[0m                                  'trust_remote_code': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_fused_kernels': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_liger': False,
+[36m(TaskRunner pid=6502)[0m                                  'use_remove_padding': True,
+[36m(TaskRunner pid=6502)[0m                                  'use_shm': False},
+[36m(TaskRunner pid=6502)[0m                        'nccl_timeout': 600,
+[36m(TaskRunner pid=6502)[0m                        'ref': {'entropy_checkpointing': False,
+[36m(TaskRunner pid=6502)[0m                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=6502)[0m                                'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=6502)[0m                                                'entropy_checkpointing': False,
+[36m(TaskRunner pid=6502)[0m                                                'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=6502)[0m                                                'forward_only': False,
+[36m(TaskRunner pid=6502)[0m                                                'forward_prefetch': False,
+[36m(TaskRunner pid=6502)[0m                                                'fsdp_size': -1,
+[36m(TaskRunner pid=6502)[0m                                                'model_dtype': 'fp32',
+[36m(TaskRunner pid=6502)[0m                                                'offload_policy': False,
+[36m(TaskRunner pid=6502)[0m                                                'optimizer_offload': False,
+[36m(TaskRunner pid=6502)[0m                                                'param_offload': True,
+[36m(TaskRunner pid=6502)[0m                                                'reshard_after_forward': True,
+[36m(TaskRunner pid=6502)[0m                                                'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                                'use_orig_params': False,
+[36m(TaskRunner pid=6502)[0m                                                'use_torch_compile': True,
+[36m(TaskRunner pid=6502)[0m                                                'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=6502)[0m                                'log_prob_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m                                'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m                                'log_prob_micro_batch_size_per_gpu': 16,
+[36m(TaskRunner pid=6502)[0m                                'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=6502)[0m                                'model': None,
+[36m(TaskRunner pid=6502)[0m                                'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                                             'all_ranks': False,
+[36m(TaskRunner pid=6502)[0m                                             'enable': False,
+[36m(TaskRunner pid=6502)[0m                                             'ranks': [],
+[36m(TaskRunner pid=6502)[0m                                             'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                                             'tool': None,
+[36m(TaskRunner pid=6502)[0m                                             'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                     'analysis': True,
+[36m(TaskRunner pid=6502)[0m                                                                     'contents': [],
+[36m(TaskRunner pid=6502)[0m                                                                     'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                                     'level': 'level1'},
+[36m(TaskRunner pid=6502)[0m                                                             'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                      'discrete': False},
+[36m(TaskRunner pid=6502)[0m                                                             'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                       'step_end': None,
+[36m(TaskRunner pid=6502)[0m                                                                       'step_start': 0},
+[36m(TaskRunner pid=6502)[0m                                                             'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                              'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                                              'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=6502)[0m                                'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                                'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                'use_torch_compile': True},
+[36m(TaskRunner pid=6502)[0m                        'rollout': {'_target_': 'verl.workers.config.RolloutConfig',
+[36m(TaskRunner pid=6502)[0m                                    'agent': {'_target_': 'verl.workers.config.AgentLoopConfig',
+[36m(TaskRunner pid=6502)[0m                                              'agent_loop_config_path': None,
+[36m(TaskRunner pid=6502)[0m                                              'custom_async_server': {'_target_': 'verl.workers.config.CustomAsyncServerConfig',
+[36m(TaskRunner pid=6502)[0m                                                                      'name': None,
+[36m(TaskRunner pid=6502)[0m                                                                      'path': None},
+[36m(TaskRunner pid=6502)[0m                                              'default_agent_loop': 'tool_agent',
+[36m(TaskRunner pid=6502)[0m                                              'num_workers': 2},
+[36m(TaskRunner pid=6502)[0m                                    'calculate_log_probs': False,
+[36m(TaskRunner pid=6502)[0m                                    'cudagraph_capture_sizes': None,
+[36m(TaskRunner pid=6502)[0m                                    'data_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                    'disable_log_stats': True,
+[36m(TaskRunner pid=6502)[0m                                    'do_sample': True,
+[36m(TaskRunner pid=6502)[0m                                    'dtype': 'bfloat16',
+[36m(TaskRunner pid=6502)[0m                                    'enable_chunked_prefill': True,
+[36m(TaskRunner pid=6502)[0m                                    'enable_prefix_caching': True,
+[36m(TaskRunner pid=6502)[0m                                    'enforce_eager': False,
+[36m(TaskRunner pid=6502)[0m                                    'engine_kwargs': {'sglang': {}, 'vllm': {}},
+[36m(TaskRunner pid=6502)[0m                                    'expert_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                    'free_cache_engine': True,
+[36m(TaskRunner pid=6502)[0m                                    'gpu_memory_utilization': 0.4,
+[36m(TaskRunner pid=6502)[0m                                    'ignore_eos': False,
+[36m(TaskRunner pid=6502)[0m                                    'layered_summon': False,
+[36m(TaskRunner pid=6502)[0m                                    'load_format': 'dummy',
+[36m(TaskRunner pid=6502)[0m                                    'log_prob_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m                                    'log_prob_micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m                                    'log_prob_micro_batch_size_per_gpu': 16,
+[36m(TaskRunner pid=6502)[0m                                    'log_prob_use_dynamic_bsz': False,
+[36m(TaskRunner pid=6502)[0m                                    'max_model_len': None,
+[36m(TaskRunner pid=6502)[0m                                    'max_num_batched_tokens': 8192,
+[36m(TaskRunner pid=6502)[0m                                    'max_num_seqs': 1024,
+[36m(TaskRunner pid=6502)[0m                                    'mode': 'async',
+[36m(TaskRunner pid=6502)[0m                                    'multi_stage_wake_up': False,
+[36m(TaskRunner pid=6502)[0m                                    'multi_turn': {'_target_': 'verl.workers.config.MultiTurnConfig',
+[36m(TaskRunner pid=6502)[0m                                                   'enable': True,
+[36m(TaskRunner pid=6502)[0m                                                   'format': 'hermes',
+[36m(TaskRunner pid=6502)[0m                                                   'interaction_config_path': None,
+[36m(TaskRunner pid=6502)[0m                                                   'max_assistant_turns': 100000,
+[36m(TaskRunner pid=6502)[0m                                                   'max_parallel_calls': 1,
+[36m(TaskRunner pid=6502)[0m                                                   'max_tool_response_length': 256,
+[36m(TaskRunner pid=6502)[0m                                                   'max_user_turns': 100000,
+[36m(TaskRunner pid=6502)[0m                                                   'num_repeat_rollouts': None,
+[36m(TaskRunner pid=6502)[0m                                                   'tokenization_sanity_check_mode': 'strict',
+[36m(TaskRunner pid=6502)[0m                                                   'tool_config_path': None,
+[36m(TaskRunner pid=6502)[0m                                                   'tool_response_truncate_side': 'middle',
+[36m(TaskRunner pid=6502)[0m                                                   'use_inference_chat_template': False},
+[36m(TaskRunner pid=6502)[0m                                    'n': 1,
+[36m(TaskRunner pid=6502)[0m                                    'name': 'vllm',
+[36m(TaskRunner pid=6502)[0m                                    'over_sample_rate': 0,
+[36m(TaskRunner pid=6502)[0m                                    'pipeline_model_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                    'profiler': {'_target_': 
+[36m(TaskRunner pid=6502)[0m 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                                                 'all_ranks': False,
+[36m(TaskRunner pid=6502)[0m                                                 'enable': False,
+[36m(TaskRunner pid=6502)[0m                                                 'ranks': [],
+[36m(TaskRunner pid=6502)[0m                                                 'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                                                 'tool': None,
+[36m(TaskRunner pid=6502)[0m                                                 'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                         'analysis': True,
+[36m(TaskRunner pid=6502)[0m                                                                         'contents': [],
+[36m(TaskRunner pid=6502)[0m                                                                         'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                                         'level': 'level1'},
+[36m(TaskRunner pid=6502)[0m                                                                 'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                          'discrete': False},
+[36m(TaskRunner pid=6502)[0m                                                                 'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                           'step_end': None,
+[36m(TaskRunner pid=6502)[0m                                                                           'step_start': 0},
+[36m(TaskRunner pid=6502)[0m                                                                 'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                                  'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                                                  'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=6502)[0m                                    'prompt_length': 2048,
+[36m(TaskRunner pid=6502)[0m                                    'response_length': 512,
+[36m(TaskRunner pid=6502)[0m                                    'skip_dump_dir': '/tmp/rollout_dump',
+[36m(TaskRunner pid=6502)[0m                                    'skip_rollout': False,
+[36m(TaskRunner pid=6502)[0m                                    'skip_tokenizer_init': True,
+[36m(TaskRunner pid=6502)[0m                                    'temperature': 1.0,
+[36m(TaskRunner pid=6502)[0m                                    'tensor_model_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                    'top_k': -1,
+[36m(TaskRunner pid=6502)[0m                                    'top_p': 1,
+[36m(TaskRunner pid=6502)[0m                                    'trace': {'_target_': 'verl.workers.config.TraceConfig',
+[36m(TaskRunner pid=6502)[0m                                              'backend': None,
+[36m(TaskRunner pid=6502)[0m                                              'token2text': False},
+[36m(TaskRunner pid=6502)[0m                                    'update_weights_bucket_megabytes': 512,
+[36m(TaskRunner pid=6502)[0m                                    'val_kwargs': {'_target_': 'verl.workers.config.SamplingConfig',
+[36m(TaskRunner pid=6502)[0m                                                   'do_sample': True,
+[36m(TaskRunner pid=6502)[0m                                                   'n': 1,
+[36m(TaskRunner pid=6502)[0m                                                   'temperature': 1.0,
+[36m(TaskRunner pid=6502)[0m                                                   'top_k': -1,
+[36m(TaskRunner pid=6502)[0m                                                   'top_p': 1.0}}},
+[36m(TaskRunner pid=6502)[0m  'algorithm': {'_target_': 'verl.trainer.config.AlgoConfig',
+[36m(TaskRunner pid=6502)[0m                'adv_estimator': 'gae',
+[36m(TaskRunner pid=6502)[0m                'kl_ctrl': {'_target_': 'verl.trainer.config.KLControlConfig',
+[36m(TaskRunner pid=6502)[0m                            'horizon': 10000,
+[36m(TaskRunner pid=6502)[0m                            'kl_coef': 0.001,
+[36m(TaskRunner pid=6502)[0m                            'target_kl': 0.1,
+[36m(TaskRunner pid=6502)[0m                            'type': 'fixed'},
+[36m(TaskRunner pid=6502)[0m                'kl_penalty': 'kl',
+[36m(TaskRunner pid=6502)[0m                'norm_adv_by_std_in_grpo': True,
+[36m(TaskRunner pid=6502)[0m                'pf_ppo': {'reweight_method': 'pow', 'weight_pow': 2.0},
+[36m(TaskRunner pid=6502)[0m                'rollout_is': False,
+[36m(TaskRunner pid=6502)[0m                'rollout_is_level': 'token',
+[36m(TaskRunner pid=6502)[0m                'rollout_is_mode': 'truncate',
+[36m(TaskRunner pid=6502)[0m                'rollout_is_threshold': None,
+[36m(TaskRunner pid=6502)[0m                'rollout_is_threshold_lower': None,
+[36m(TaskRunner pid=6502)[0m                'rollout_is_veto_threshold': 0.0001,
+[36m(TaskRunner pid=6502)[0m                'step_gamma': 0.99,
+[36m(TaskRunner pid=6502)[0m                'step_lam': 0.95,
+[36m(TaskRunner pid=6502)[0m                'token_gamma': 1.0,
+[36m(TaskRunner pid=6502)[0m                'token_lam': 1.0,
+[36m(TaskRunner pid=6502)[0m                'use_kl_in_reward': True,
+[36m(TaskRunner pid=6502)[0m                'use_pf_ppo': False},
+[36m(TaskRunner pid=6502)[0m  'critic': {'_target_': 'verl.workers.config.FSDPCriticConfig',
+[36m(TaskRunner pid=6502)[0m             'checkpoint': {'_target_': 'verl.trainer.config.CheckpointConfig'
+[36m(TaskRunner pid=6502)[0m ,
+[36m(TaskRunner pid=6502)[0m                            'async_save': False,
+[36m(TaskRunner pid=6502)[0m                            'load_contents': ['model', 'optimizer', 'extra'],
+[36m(TaskRunner pid=6502)[0m                            'save_contents': ['model', 'optimizer', 'extra']},
+[36m(TaskRunner pid=6502)[0m             'cliprange_value': 0.5,
+[36m(TaskRunner pid=6502)[0m             'enable': None,
+[36m(TaskRunner pid=6502)[0m             'forward_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m             'forward_micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m             'forward_micro_batch_size_per_gpu': 16,
+[36m(TaskRunner pid=6502)[0m             'grad_clip': 1.0,
+[36m(TaskRunner pid=6502)[0m             'loss_agg_mode': 'token-mean',
+[36m(TaskRunner pid=6502)[0m             'model': {'_target_': 'verl.workers.config.FSDPCriticModelCfg',
+[36m(TaskRunner pid=6502)[0m                       'enable_activation_offload': False,
+[36m(TaskRunner pid=6502)[0m                       'enable_gradient_checkpointing': True,
+[36m(TaskRunner pid=6502)[0m                       'external_lib': None,
+[36m(TaskRunner pid=6502)[0m                       'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=6502)[0m                                       'entropy_checkpointing': False,
+[36m(TaskRunner pid=6502)[0m                                       'entropy_from_logits_with_chunking': False,
+[36m(TaskRunner pid=6502)[0m                                       'forward_only': False,
+[36m(TaskRunner pid=6502)[0m                                       'forward_prefetch': False,
+[36m(TaskRunner pid=6502)[0m                                       'fsdp_size': -1,
+[36m(TaskRunner pid=6502)[0m                                       'model_dtype': 'fp32',
+[36m(TaskRunner pid=6502)[0m                                       'offload_policy': False,
+[36m(TaskRunner pid=6502)[0m                                       'optimizer_offload': True,
+[36m(TaskRunner pid=6502)[0m                                       'param_offload': True,
+[36m(TaskRunner pid=6502)[0m                                       'reshard_after_forward': True,
+[36m(TaskRunner pid=6502)[0m                                       'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                                       'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                                       'use_orig_params': False,
+[36m(TaskRunner pid=6502)[0m                                       'use_torch_compile': True,
+[36m(TaskRunner pid=6502)[0m                                       'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=6502)[0m                       'lora_alpha': 16,
+[36m(TaskRunner pid=6502)[0m                       'lora_rank': 0,
+[36m(TaskRunner pid=6502)[0m                       'override_config': {},
+[36m(TaskRunner pid=6502)[0m                       'path': 'Qwen/Qwen2.5-3B-Instruct',
+[36m(TaskRunner pid=6502)[0m                       'target_modules': 'all-linear',
+[36m(TaskRunner pid=6502)[0m                       'tokenizer_path': 'Qwen/Qwen2.5-0.5B-Instruct',
+[36m(TaskRunner pid=6502)[0m                       'trust_remote_code': False,
+[36m(TaskRunner pid=6502)[0m                       'use_remove_padding': True,
+[36m(TaskRunner pid=6502)[0m                       'use_shm': False},
+[36m(TaskRunner pid=6502)[0m             'optim': {'_target_': 'verl.workers.config.FSDPOptimizerConfig',
+[36m(TaskRunner pid=6502)[0m                       'betas': [0.9, 0.999],
+[36m(TaskRunner pid=6502)[0m                       'clip_grad': 1.0,
+[36m(TaskRunner pid=6502)[0m                       'lr': 1e-05,
+[36m(TaskRunner pid=6502)[0m                       'lr_scheduler_type': 'constant',
+[36m(TaskRunner pid=6502)[0m                       'lr_warmup_steps': -1,
+[36m(TaskRunner pid=6502)[0m                       'lr_warmup_steps_ratio': 0.0,
+[36m(TaskRunner pid=6502)[0m                       'min_lr_ratio': 0.0,
+[36m(TaskRunner pid=6502)[0m                       'num_cycles': 0.5,
+[36m(TaskRunner pid=6502)[0m                       'total_training_steps': -1,
+[36m(TaskRunner pid=6502)[0m                       'warmup_style': None,
+[36m(TaskRunner pid=6502)[0m                       'weight_decay': 0.01},
+[36m(TaskRunner pid=6502)[0m             'ppo_epochs': 2,
+[36m(TaskRunner pid=6502)[0m             'ppo_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m             'ppo_micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m             'ppo_micro_batch_size_per_gpu': 4,
+[36m(TaskRunner pid=6502)[0m             'ppo_mini_batch_size': 32,
+[36m(TaskRunner pid=6502)[0m             'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                          'all_ranks': False,
+[36m(TaskRunner pid=6502)[0m                          
+[36m(TaskRunner pid=6502)[0m 'enable': False,
+[36m(TaskRunner pid=6502)[0m                          'ranks': [],
+[36m(TaskRunner pid=6502)[0m                          'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                          'tool': None,
+[36m(TaskRunner pid=6502)[0m                          'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                  'analysis': True,
+[36m(TaskRunner pid=6502)[0m                                                  'contents': [],
+[36m(TaskRunner pid=6502)[0m                                                  'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                  'level': 'level1'},
+[36m(TaskRunner pid=6502)[0m                                          'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                   'discrete': False},
+[36m(TaskRunner pid=6502)[0m                                          'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                    'step_end': None,
+[36m(TaskRunner pid=6502)[0m                                                    'step_start': 0},
+[36m(TaskRunner pid=6502)[0m                                          'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                           'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                           'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=6502)[0m             'rollout_n': 1,
+[36m(TaskRunner pid=6502)[0m             'shuffle': False,
+[36m(TaskRunner pid=6502)[0m             'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m             'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m             'use_dynamic_bsz': False},
+[36m(TaskRunner pid=6502)[0m  'custom_reward_function': {'name': 'compute_score', 'path': None},
+[36m(TaskRunner pid=6502)[0m  'data': {'apply_chat_template_kwargs': {},
+[36m(TaskRunner pid=6502)[0m           'custom_cls': {'name': None, 'path': None},
+[36m(TaskRunner pid=6502)[0m           'datagen': {'name': None, 'path': None},
+[36m(TaskRunner pid=6502)[0m           'dataloader_num_workers': 8,
+[36m(TaskRunner pid=6502)[0m           'filter_overlong_prompts': True,
+[36m(TaskRunner pid=6502)[0m           'filter_overlong_prompts_workers': 1,
+[36m(TaskRunner pid=6502)[0m           'image_key': 'images',
+[36m(TaskRunner pid=6502)[0m           'max_prompt_length': 2048,
+[36m(TaskRunner pid=6502)[0m           'max_response_length': 512,
+[36m(TaskRunner pid=6502)[0m           'prompt_key': 'prompt',
+[36m(TaskRunner pid=6502)[0m           'return_full_prompt': False,
+[36m(TaskRunner pid=6502)[0m           'return_multi_modal_inputs': True,
+[36m(TaskRunner pid=6502)[0m           'return_raw_chat': True,
+[36m(TaskRunner pid=6502)[0m           'return_raw_input_ids': False,
+[36m(TaskRunner pid=6502)[0m           'reward_fn_key': 'data_source',
+[36m(TaskRunner pid=6502)[0m           'sampler': {'class_name': None, 'class_path': None},
+[36m(TaskRunner pid=6502)[0m           'shuffle': True,
+[36m(TaskRunner pid=6502)[0m           'tokenizer': None,
+[36m(TaskRunner pid=6502)[0m           'train_batch_size': 64,
+[36m(TaskRunner pid=6502)[0m           'train_files': '/var/lib/condor/execute/slot1/dir_1570755/scratch/minihack/train.parquet',
+[36m(TaskRunner pid=6502)[0m           'truncation': 'left',
+[36m(TaskRunner pid=6502)[0m           'trust_remote_code': False,
+[36m(TaskRunner pid=6502)[0m           'use_shm': False,
+[36m(TaskRunner pid=6502)[0m           'val_batch_size': None,
+[36m(TaskRunner pid=6502)[0m           'val_files': '/var/lib/condor/execute/slot1/dir_1570755/scratch/minihack/test.parquet',
+[36m(TaskRunner pid=6502)[0m           'validation_shuffle': False,
+[36m(TaskRunner pid=6502)[0m           'video_key': 'videos'},
+[36m(TaskRunner pid=6502)[0m  'envs': {'babaisai_kwargs': {'add_ruleset': True},
+[36m(TaskRunner pid=6502)[0m           'babyai_kwargs': {'num_dists': 0},
+[36m(TaskRunner pid=6502)[0m           
+[36m(TaskRunner pid=6502)[0m 'binary_reward': True,
+[36m(TaskRunner pid=6502)[0m           'captioner': {'hint4loop_state': False,
+[36m(TaskRunner pid=6502)[0m                         'max_cot_history': 1,
+[36m(TaskRunner pid=6502)[0m                         'max_image_history': 0,
+[36m(TaskRunner pid=6502)[0m                         'max_text_history': 1,
+[36m(TaskRunner pid=6502)[0m                         'type': 'cot'},
+[36m(TaskRunner pid=6502)[0m           'crafter_kwargs': {'area': [64, 64],
+[36m(TaskRunner pid=6502)[0m                              'max_episode_steps': 2000,
+[36m(TaskRunner pid=6502)[0m                              'reward': True,
+[36m(TaskRunner pid=6502)[0m                              'seed': None,
+[36m(TaskRunner pid=6502)[0m                              'size': [256, 256],
+[36m(TaskRunner pid=6502)[0m                              'view': [9, 9]},
+[36m(TaskRunner pid=6502)[0m           'env_name': 'minihack',
+[36m(TaskRunner pid=6502)[0m           'format_penalty': 0.1,
+[36m(TaskRunner pid=6502)[0m           'minihack_kwargs': {'autopickup': False,
+[36m(TaskRunner pid=6502)[0m                               'character': '@',
+[36m(TaskRunner pid=6502)[0m                               'max_episode_steps': 150,
+[36m(TaskRunner pid=6502)[0m                               'penalty_mode': 'constant',
+[36m(TaskRunner pid=6502)[0m                               'penalty_step': -0.01,
+[36m(TaskRunner pid=6502)[0m                               'penalty_time': 0.0,
+[36m(TaskRunner pid=6502)[0m                               'save_ttyrec_every': 0,
+[36m(TaskRunner pid=6502)[0m                               'savedir': None,
+[36m(TaskRunner pid=6502)[0m                               'skip_more': True},
+[36m(TaskRunner pid=6502)[0m           'num_envs': 2,
+[36m(TaskRunner pid=6502)[0m           'task': 'MiniHack-Corridor-R2-v0'},
+[36m(TaskRunner pid=6502)[0m  'global_profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                      'global_tool_config': {'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                      'controller_nsight_options': {'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=6502)[0m                                                                                    'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=6502)[0m                                                                                    'trace': 'cuda,nvtx,cublas,ucx'},
+[36m(TaskRunner pid=6502)[0m                                                      'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                      'worker_nsight_options': {'capture-range': 'cudaProfilerApi',
+[36m(TaskRunner pid=6502)[0m                                                                                'capture-range-end': None,
+[36m(TaskRunner pid=6502)[0m                                                                                'cuda-graph-trace': 'graph',
+[36m(TaskRunner pid=6502)[0m                                                                                'cuda-memory-usage': 'true',
+[36m(TaskRunner pid=6502)[0m                                                                                'kill': 'none',
+[36m(TaskRunner pid=6502)[0m                                                                                'trace': 'cuda,nvtx,cublas,ucx'}},
+[36m(TaskRunner pid=6502)[0m                                             'torch_memory': {'context': 'all',
+[36m(TaskRunner pid=6502)[0m                                                              'kw_args': {},
+[36m(TaskRunner pid=6502)[0m                                                              'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                              'stacks': 'all',
+[36m(TaskRunner pid=6502)[0m                                                              'trace_alloc_max_entries': 100000}},
+[36m(TaskRunner pid=6502)[0m                      'profile_continuous_steps': False,
+[36m(TaskRunner pid=6502)[0m                      'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                      'steps': None,
+[36m(TaskRunner pid=6502)[0m                      'tool': None},
+[36m(TaskRunner pid=6502)[0m  'ray_kwargs': {'ray_init': {'num_cpus': None}, 'timeline_json_file': None},
+[36m(TaskRunner pid=6502)[0m  'reward_model': 
+[36m(TaskRunner pid=6502)[0m {'enable': False,
+[36m(TaskRunner pid=6502)[0m                   'enable_resource_pool': False,
+[36m(TaskRunner pid=6502)[0m                   'forward_max_token_len_per_gpu': 8192,
+[36m(TaskRunner pid=6502)[0m                   'launch_reward_fn_async': False,
+[36m(TaskRunner pid=6502)[0m                   'max_length': None,
+[36m(TaskRunner pid=6502)[0m                   'micro_batch_size': None,
+[36m(TaskRunner pid=6502)[0m                   'micro_batch_size_per_gpu': None,
+[36m(TaskRunner pid=6502)[0m                   'model': {'external_lib': None,
+[36m(TaskRunner pid=6502)[0m                             'fsdp_config': {'_target_': 'verl.workers.config.FSDPEngineConfig',
+[36m(TaskRunner pid=6502)[0m                                             'forward_prefetch': False,
+[36m(TaskRunner pid=6502)[0m                                             'fsdp_size': -1,
+[36m(TaskRunner pid=6502)[0m                                             'param_offload': False,
+[36m(TaskRunner pid=6502)[0m                                             'reshard_after_forward': True,
+[36m(TaskRunner pid=6502)[0m                                             'wrap_policy': {'min_num_params': 0}},
+[36m(TaskRunner pid=6502)[0m                             'input_tokenizer': 'Qwen/Qwen2.5-0.5B-Instruct',
+[36m(TaskRunner pid=6502)[0m                             'path': '~/models/FsfairX-LLaMA3-RM-v0.1',
+[36m(TaskRunner pid=6502)[0m                             'trust_remote_code': False,
+[36m(TaskRunner pid=6502)[0m                             'use_fused_kernels': False,
+[36m(TaskRunner pid=6502)[0m                             'use_remove_padding': False,
+[36m(TaskRunner pid=6502)[0m                             'use_shm': False},
+[36m(TaskRunner pid=6502)[0m                   'n_gpus_per_node': 0,
+[36m(TaskRunner pid=6502)[0m                   'nnodes': 0,
+[36m(TaskRunner pid=6502)[0m                   'profiler': {'_target_': 'verl.utils.profiler.ProfilerConfig',
+[36m(TaskRunner pid=6502)[0m                                'all_ranks': False,
+[36m(TaskRunner pid=6502)[0m                                'enable': False,
+[36m(TaskRunner pid=6502)[0m                                'ranks': [],
+[36m(TaskRunner pid=6502)[0m                                'save_path': 'outputs/profile',
+[36m(TaskRunner pid=6502)[0m                                'tool': None,
+[36m(TaskRunner pid=6502)[0m                                'tool_config': {'npu': {'_target_': 'verl.utils.profiler.config.NPUToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                        'analysis': True,
+[36m(TaskRunner pid=6502)[0m                                                        'contents': [],
+[36m(TaskRunner pid=6502)[0m                                                        'discrete': False,
+[36m(TaskRunner pid=6502)[0m                                                        'level': 'level1'},
+[36m(TaskRunner pid=6502)[0m                                                'nsys': {'_target_': 'verl.utils.profiler.config.NsightToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                         'discrete': False},
+[36m(TaskRunner pid=6502)[0m                                                'torch': {'_target_': 'verl.utils.profiler.config.TorchProfilerToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                          'step_end'
+[36m(TaskRunner pid=6502)[0m : None,
+[36m(TaskRunner pid=6502)[0m                                                          'step_start': 0},
+[36m(TaskRunner pid=6502)[0m                                                'torch_memory': {'_target_': 'verl.utils.profiler.config.TorchMemoryToolConfig',
+[36m(TaskRunner pid=6502)[0m                                                                 'stack_depth': 32,
+[36m(TaskRunner pid=6502)[0m                                                                 'trace_alloc_max_entries': 100000}}},
+[36m(TaskRunner pid=6502)[0m                   'reward_manager': 'naive',
+[36m(TaskRunner pid=6502)[0m                   'sandbox_fusion': {'max_concurrent': 64,
+[36m(TaskRunner pid=6502)[0m                                      'memory_limit_mb': 1024,
+[36m(TaskRunner pid=6502)[0m                                      'url': None},
+[36m(TaskRunner pid=6502)[0m                   'strategy': 'fsdp',
+[36m(TaskRunner pid=6502)[0m                   'ulysses_sequence_parallel_size': 1,
+[36m(TaskRunner pid=6502)[0m                   'use_dynamic_bsz': False},
+[36m(TaskRunner pid=6502)[0m  'trainer': {'balance_batch': False,
+[36m(TaskRunner pid=6502)[0m              'critic_warmup': 10,
+[36m(TaskRunner pid=6502)[0m              'critic_warmup_batch_divide_ratio': 4,
+[36m(TaskRunner pid=6502)[0m              'critic_warmup_batch_repeat_times': 40,
+[36m(TaskRunner pid=6502)[0m              'default_hdfs_dir': None,
+[36m(TaskRunner pid=6502)[0m              'default_local_dir': 'checkpoints/time_aware_balrog/minihack_ppo_qwen',
+[36m(TaskRunner pid=6502)[0m              'del_local_ckpt_after_load': False,
+[36m(TaskRunner pid=6502)[0m              'device': 'cuda',
+[36m(TaskRunner pid=6502)[0m              'esi_redundant_time': 0,
+[36m(TaskRunner pid=6502)[0m              'experiment_name': 'minihack_ppo_qwen',
+[36m(TaskRunner pid=6502)[0m              'log_val_generations': 1,
+[36m(TaskRunner pid=6502)[0m              'logger': ['console', 'wandb'],
+[36m(TaskRunner pid=6502)[0m              'max_actor_ckpt_to_keep': None,
+[36m(TaskRunner pid=6502)[0m              'max_critic_ckpt_to_keep': None,
+[36m(TaskRunner pid=6502)[0m              'n_gpus_per_node': 1,
+[36m(TaskRunner pid=6502)[0m              'nnodes': 1,
+[36m(TaskRunner pid=6502)[0m              'project_name': 'time_aware_balrog',
+[36m(TaskRunner pid=6502)[0m              'ray_wait_register_center_timeout': 300,
+[36m(TaskRunner pid=6502)[0m              'resume_from_path': None,
+[36m(TaskRunner pid=6502)[0m              'resume_mode': 'auto',
+[36m(TaskRunner pid=6502)[0m              'rollout_data_dir': None,
+[36m(TaskRunner pid=6502)[0m              'save_freq': -1,
+[36m(TaskRunner pid=6502)[0m              'test_freq': 30,
+[36m(TaskRunner pid=6502)[0m              'total_epochs': 60,
+[36m(TaskRunner pid=6502)[0m              'total_training_steps': None,
+[36m(TaskRunner pid=6502)[0m              'use_legacy_worker_impl': 'auto',
+[36m(TaskRunner pid=6502)[0m              'val_before_train': True,
+[36m(TaskRunner pid=6502)[0m              'val_only': False,
+[36m(TaskRunner pid=6502)[0m              'validation_data_dir': None}}
+[36m(TaskRunner pid=6502)[0m [validate_config] All configuration checks passed successfully!
+[36m(TaskRunner pid=6502)[0m /var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/utils/profiler/config.py:49: UserWarning: Torch profiler tool config is not fully supported now.
+[36m(TaskRunner pid=6502)[0m   warnings.warn("Torch profiler tool config is not fully supported now.", stacklevel=1)
+[36m(TaskRunner pid=6502)[0m /var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/workers/config/critic.py:200: UserWarning: using model in Critic Config is deprecated, please use model_config instead
+[36m(TaskRunner pid=6502)[0m   super().__post_init__()
+[36m(TaskRunner pid=6502)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=6502)[0m dataset len: 10000
+[36m(TaskRunner pid=6502)[0m Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 10000 examples [00:00, 1584310.64 examples/s]
+[36m(TaskRunner pid=6502)[0m Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunner pid=6502)[0m WARNING:2026-04-05 23:27:32,039:Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):   0%|          | 0/10000 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  10%|█         | 1000/10000 [00:00<00:06, 1366.45 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  20%|██        | 2000/10000 [00:00<00:03, 2449.61 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  30%|███       | 3000/10000 [00:01<00:02, 3280.06 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  40%|████      | 4000/10000 [00:01<00:01, 3900.09 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  50%|█████     | 5000/10000 [00:01<00:01, 4353.86 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  60%|██████    | 6000/10000 [00:01<00:00, 4699.05 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  70%|███████   | 7000/10000 [00:01<00:00, 4954.70 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  80%|████████  | 8000/10000 [00:02<00:00, 5120.16 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):  90%|█████████ | 9000/10000 [00:02<00:00, 5234.27 examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1): 100%|██████████| 10000/10000 [00:02<00:00, 5301.78 examples/s]
+[36m(TaskRunner pid=6502)[0m filter dataset len: 10000
+[36m(TaskRunner pid=6502)[0m Using dataset class: RLHFDataset
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1): 100%|██████████| 10000/10000 [00:02<00:00, 4063.08 examples/s]
+[36m(TaskRunner pid=6502)[0m Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 500 examples [00:00, 162054.86 examples/s]
+[36m(TaskRunner pid=6502)[0m dataset len: 500
+[36m(TaskRunner pid=6502)[0m Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunner pid=6502)[0m WARNING:2026-04-05 23:27:34,680:Setting TOKENIZERS_PARALLELISM=false for forked processes.
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1):   0%|          | 0/500 [00:00<?, ? examples/s]
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1): 100%|██████████| 500/500 [00:00<00:00, 798.30 examples/s]
+[36m(TaskRunner pid=6502)[0m filter dataset len: 500
+[36m(TaskRunner pid=6502)[0m Size of train dataloader: 156, Size of val dataloader: 1
+[36m(TaskRunner pid=6502)[0m Total training steps: 9360
+[36m(TaskRunner pid=6502)[0m colocated worker base class <class 'verl.single_controller.base.worker.Worker'>
+[36m(TaskRunner pid=6502)[0m bind role actor_rollout method chat_completion to class <class 'verl.single_controller.ray.base.create_colocated_worker_cls.<locals>.WorkerDict'>
+[36m(TaskRunner pid=6502)[0m bind role actor_rollout method generate to class <class 'verl.single_controller.ray.base.create_colocated_worker_cls.<locals>.WorkerDict'>
+[36m(TaskRunner pid=6502)[0m bind role actor_rollout method get_zeromq_address to class <class 'verl.single_controller.ray.base.create_colocated_worker_cls.<locals>.WorkerDict'>
+[36m(TaskRunner pid=6502)[0m bind role actor_rollout method sleep to class <class 'verl.single_controller.ray.base.create_colocated_worker_cls.<locals>.WorkerDict'>
+[36m(TaskRunner pid=6502)[0m bind role actor_rollout method wake_up to class <class 'verl.single_controller.ray.base.create_colocated_worker_cls.<locals>.WorkerDict'>
+[36m(TaskRunner pid=6502)[0m Filtering prompts longer than 2048 tokens (num_proc=1): 100%|██████████| 500/500 [00:00<00:00, 690.03 examples/s]
+[36m(TaskRunner pid=6502)[0m /var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/utils/profiler/config.py:49: UserWarning: Torch profiler tool config is not fully supported now.
+[36m(TaskRunner pid=6502)[0m   warnings.warn("Torch profiler tool config is not fully supported now.", stacklevel=1)
+[36m(TaskRunner pid=6502)[0m /var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/workers/config/critic.py:200: UserWarning: using model in Critic Config is deprecated, please use model_config instead
+[36m(TaskRunner pid=6502)[0m   super().__post_init__()
+[36m(pid=9712)[0m /usr/local/lib/python3.12/dist-packages/transformers/utils/hub.py:110: FutureWarning: Using `TRANSFORMERS_CACHE` is deprecated and will be removed in v5 of Transformers. Use `HF_HOME` instead.
+[36m(pid=9712)[0m   warnings.warn(
+[36m(pid=9712)[0m WARNING:2026-04-05 23:27:42,840:fused_indices_to_multihot has reached end of life. Please migrate to a non-experimental function.
+[36m(WorkerDict pid=9712)[0m [Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[36m(WorkerDict pid=9712)[0m Critic overriding config {'bos_token_id': None, 'eos_token_id': 151645, 'pad_token_id': 151643}
+[36m(WorkerDict pid=9712)[0m `torch_dtype` is deprecated! Use `dtype` instead!
+[36m(WorkerDict pid=9712)[0m Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]
+[36m(WorkerDict pid=9712)[0m Fetching 2 files:  50%|█████     | 1/2 [00:04<00:04,  4.62s/it]Fetching 2 files: 100%|██████████| 2/2 [00:04<00:00,  2.31s/it]
+[36m(WorkerDict pid=9712)[0m Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2ForTokenClassification is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+[36m(WorkerDict pid=9712)[0m Flash Attention 2 only supports torch.float16 and torch.bfloat16 dtypes, but the current dype in Qwen2Model is torch.float32. You should run training or inference using Automatic Mixed-Precision via the `with torch.autocast(device_type='torch_device'):` decorator, or load the model with the `dtype` argument. Example: `model = AutoModel.from_pretrained("openai/whisper-tiny", attn_implementation="flash_attention_2", dtype=torch.float16)`
+[36m(WorkerDict pid=9712)[0m Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]
+[36m(WorkerDict pid=9712)[0m Loading checkpoint shards:  50%|█████     | 1/2 [00:00<00:00,  1.46it/s]
+[36m(WorkerDict pid=9712)[0m Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.80it/s]Loading checkpoint shards: 100%|██████████| 2/2 [00:01<00:00,  1.74it/s]
+[36m(WorkerDict pid=9712)[0m Some weights of Qwen2ForTokenClassification were not initialized from the model checkpoint at Qwen/Qwen2.5-3B-Instruct and are newly initialized: ['score.bias', 'score.weight']
+[36m(WorkerDict pid=9712)[0m You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+Error executing job with overrides: ['algorithm.adv_estimator=gae', 'data.train_batch_size=64', 'data.max_prompt_length=2048', 'data.max_response_length=512', 'data.filter_overlong_prompts=True', 'data.truncation=left', 'data.return_raw_chat=True', 'actor_rollout_ref.rollout.mode=async', 'actor_rollout_ref.model.path=Qwen/Qwen2.5-0.5B-Instruct', 'actor_rollout_ref.actor.optim.lr=1e-6', 'actor_rollout_ref.model.use_remove_padding=True', 'actor_rollout_ref.actor.ppo_mini_batch_size=32', 'actor_rollout_ref.actor.ppo_micro_batch_size_per_gpu=4', 'actor_rollout_ref.actor.use_kl_loss=False', 'actor_rollout_ref.actor.ppo_epochs=2', 'actor_rollout_ref.actor.entropy_coeff=0.001', 'actor_rollout_ref.model.enable_gradient_checkpointing=True', 'actor_rollout_ref.actor.fsdp_config.param_offload=true', 'actor_rollout_ref.actor.fsdp_config.optimizer_offload=true', 'actor_rollout_ref.rollout.log_prob_micro_batch_size_per_gpu=16', 'actor_rollout_ref.rollout.tensor_model_parallel_size=1', 'actor_rollout_ref.rollout.name=vllm', 'actor_rollout_ref.rollout.gpu_memory_utilization=0.4', 'actor_rollout_ref.rollout.agent.num_workers=2', 'actor_rollout_ref.rollout.n=1', 'actor_rollout_ref.ref.log_prob_micro_batch_size_per_gpu=16', 'actor_rollout_ref.ref.fsdp_config.param_offload=True', 'algorithm.use_kl_in_reward=True', 'trainer.balance_batch=False', 'trainer.critic_warmup=10', 'trainer.critic_warmup_batch_repeat_times=40', 'trainer.critic_warmup_batch_divide_ratio=4', 'trainer.logger=[console,wandb]', 'trainer.project_name=time_aware_balrog', 'trainer.experiment_name=minihack_ppo_qwen', 'trainer.n_gpus_per_node=1', 'trainer.nnodes=1', 'trainer.save_freq=-1', 'trainer.test_freq=30', 'trainer.total_epochs=60', 'trainer.val_before_train=True', 'envs.num_envs=2', 'envs.env_name=minihack', 'envs.task=MiniHack-Corridor-R2-v0', 'envs.minihack_kwargs.penalty_time=0.0', 'envs.minihack_kwargs.max_episode_steps=150', 'actor_rollout_ref.actor.ppo_max_token_len_per_gpu=8192', 'actor_rollout_ref.rollout.log_prob_max_token_len_per_gpu=8192', 'actor_rollout_ref.ref.log_prob_max_token_len_per_gpu=8192', 'critic.optim.lr=1e-5', 'critic.model.use_remove_padding=True', 'critic.model.path=Qwen/Qwen2.5-3B-Instruct', 'critic.model.enable_gradient_checkpointing=True', 'critic.ppo_epochs=2', 'critic.ppo_micro_batch_size_per_gpu=4', 'critic.ppo_mini_batch_size=32', 'critic.model.fsdp_config.param_offload=true', 'critic.model.fsdp_config.optimizer_offload=true', 'critic.ppo_max_token_len_per_gpu=8192', 'critic.forward_max_token_len_per_gpu=8192', 'critic.forward_micro_batch_size_per_gpu=16', 'data.train_files=/var/lib/condor/execute/slot1/dir_1570755/scratch/minihack/train.parquet', 'data.val_files=/var/lib/condor/execute/slot1/dir_1570755/scratch/minihack/test.parquet']
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/trainer/main_ppo.py", line 412, in <module>
+    main()
+  File "/usr/local/lib/python3.12/dist-packages/hydra/main.py", line 94, in decorated_main
+    _run_hydra(
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/utils.py", line 394, in _run_hydra
+    _run_app(
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/utils.py", line 457, in _run_app
+    run_and_report(
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/utils.py", line 223, in run_and_report
+    raise ex
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/utils.py", line 220, in run_and_report
+    return func()
+           ^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/utils.py", line 458, in <lambda>
+    lambda: hydra.run(
+            ^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/hydra/_internal/hydra.py", line 132, in run
+    _ = ret.return_value
+        ^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/hydra/core/utils.py", line 260, in return_value
+    raise self._return_value
+  File "/usr/local/lib/python3.12/dist-packages/hydra/core/utils.py", line 186, in run_job
+    ret.return_value = task_function(task_cfg)
+                       ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/trainer/main_ppo.py", line 42, in main
+    run_ppo(config)
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/trainer/main_ppo.py", line 85, in run_ppo
+    ray.get(runner.run.remote(config))
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/auto_init_hook.py", line 22, in auto_init_wrapper
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/client_mode_hook.py", line 104, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 2972, in get
+    values, debugger_breakpoint = worker.get_objects(
+                                  ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/ray/_private/worker.py", line 1031, in get_objects
+    raise value.as_instanceof_cause()
+ray.exceptions.RayTaskError(SyntaxError): [36mray::TaskRunner.run()[39m (pid=6502, ip=172.17.0.5, actor_id=25ff7d3cb417c55406dec44d01000000, repr=<main_ppo.TaskRunner object at 0x7f98c73c62a0>)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/trainer/main_ppo.py", line 314, in run
+    trainer.init_workers()
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/trainer/ppo/ray_trainer.py", line 815, in init_workers
+    self.critic_wg.init_model()
+  File "/var/lib/condor/execute/slot1/dir_1570755/scratch/Verlog_original/verl/single_controller/ray/base.py", line 48, in __call__
+    output = ray.get(output)
+             ^^^^^^^^^^^^^^^
+           ^^^^^^^^^^^^^^^^^^^
+           ^^^^^^^^^^^^^^^^^^^^^
+                                  ^^^^^^^^^^^^^^^^^^^
+ray.exceptions.RayTaskError(SyntaxError): <no detail available>
+verlog_run.log
